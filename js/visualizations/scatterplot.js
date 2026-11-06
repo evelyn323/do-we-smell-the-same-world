@@ -3,6 +3,7 @@ export async function renderScatterplot(element) {
     $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
     width: 'container',
     height: 300,
+    width: 400,
     data: { url: './data/sample.csv' },
     mark: { type: 'point', filled: true, size: 90 },
     encoding: {
