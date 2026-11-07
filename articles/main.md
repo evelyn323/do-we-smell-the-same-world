@@ -14,6 +14,63 @@ The next chart is rendered with **D3** using the same CSV dataset.
 
 <div class="visualization" data-viz="bar-chart"></div>
 
-## Conclusion
 
-You can add any number of sections and visualization placeholders to this Markdown file.
+# Do we smell the same world? 
+Two people encounter same odor but describe or evaluate it differently. introduce study and central question.
+
+people smell same thing, but differ in how pleasant then find it and how they describe it.  introduce dataset we are using. 
+
+# Do we agree on what smells pleasant?
+
+visual 1: rank 4-5 familiar odors from most to least pleasant. then reveal actual rating distributions.
+
+e.g. camphor has avg 56.3/100 pleasantness with SD 32.8 across 165 ratings. people disagree a lot. 
+
+
+The average rating doesn't tell the whole story. Camphor, for example, had wildly varying pleasantess ratings among participants.
+
+visual 2: select an odor. show histogram of binned pleasantess ratings. How does this distribution vary for different smells? which are more divisive? 
+
+
+transition: people disagree about how pleasant the same chemical smells. but maybe they're also interpreting the smell differently.
+
+# What does the same odor smell like to different people?
+
+participants didn't simply rate odors numerically. they also described them in their own words. 
+
+narrative visual: introduce one odor. animate its different descriptions around it. For example: eugenol was called: clove (50), Christmassy (45), spices (23), and cinnamon (14).
+
+interactive visual: bipartite odor-description network. can click on odors or descriptions to see which nodes have edges connecting to it. can zoom out to whole network. can combine selected nodes to explore overlapping associations (have to be on the same side though. can't pick an odor and a descrption. has to be 1+ odors OR 1+ descriptions). readers select odors and descriptions to investigate their connections. one odor evokes many different descriptions. single description can apply to multiple odors.
+
+transition: some words describe sensory qualities, other refer to familiar objects or experiences. like mint or christmas. these are different ways of making sense of the same sensation.
+
+# How do we put smells into words?
+explore the diff ways participants describe smells. readers switch between sensory descriptions (e.g. sweet, spicy), familiar products (e.g. toothpaste), and contextual association (e.g. Christmas, hospital). 
+
+visual: sort some descriptors into categories. 
+
+visual: readers compare descriptive profiles of two odors and inspect the specific words behind each category. Odor A: descriptive profile; Odor B: descriptive profile. click on bar to reveal words contributing to it.
+
+maybe see if there's a meaningful pattern, like 1. certain odors evoke disproportionately more references to familiar products or experiences or 2. some odors have highly concentrated descriptive profiles. 
+
+transition: if people associate the same odor with different things, does that tell us anything about whether they enjoy it?
+
+# Does describing a smell similarly mean liking it similarly?
+
+compare pairs of participants who evaluate dhte same odor.
+
+EDA suggests that people with more overlapping descriptions also tend to give more similar pleasantness ratings.
+
+visual: readers select an odor, then explore a scatterplot of participant pairs. x-axis = similarity of descriptions. y-axis = absolute difference in pleasantness ratings. each point: two participants who evaluated the same odor. clicking a point reveals both participants' descriptions and pleasantess ratings. readers can compare different odors and inspect pairs that agree or disagree unexpectedly. 
+
+investigate whether descriptive similarity is associated with preference agreement. note pairwise observations aren't independent.
+
+reveal a relationship (or lack of relationship) between descriptive and evaluative agreement. examine exceptions.
+
+transition: return to opening question and explain what the results suggest and what they can't establish.
+
+# Conclusion
+
+concluding remarks, main takeaways. 
+
+What does it mean to experience the same smell? descriptive agreement, preference agreement. note that these observational relationships don't establish causation
