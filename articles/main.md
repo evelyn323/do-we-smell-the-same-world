@@ -20,12 +20,13 @@ Two people encounter same odor but describe or evaluate it differently. introduc
 
 people smell same thing, but differ in how pleasant then find it and how they describe it.  introduce dataset we are using. 
 
+camphor, eucalyptol, eugenol, maltol, and benzaldehyde
+
 # Do we agree on what smells pleasant?
 
 visual 1: rank 4-5 familiar odors from most to least pleasant. then reveal actual rating distributions.
 
 e.g. camphor has avg 56.3/100 pleasantness with SD 32.8 across 165 ratings. people disagree a lot. 
-
 
 The average rating doesn't tell the whole story. Camphor, for example, had wildly varying pleasantess ratings among participants.
 
