@@ -1,9 +1,13 @@
 import { renderScatterplot } from './visualizations/scatterplot.js';
 import { renderBarChart } from './visualizations/bar-chart.js';
+import { renderOdorRanking } from './visualizations/odor-ranking.js';
+import { renderPleasantnessHistograms } from './visualizations/pleasantness-histograms.js';
 
 const visualizations = {
   scatterplot: renderScatterplot,
   'bar-chart': renderBarChart,
+  'odor-ranking': renderOdorRanking,
+  'pleasantness-histograms': renderPleasantnessHistograms,
 };
 
 async function loadArticle() {

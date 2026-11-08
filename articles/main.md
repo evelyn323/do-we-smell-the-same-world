@@ -24,13 +24,15 @@ camphor, eucalyptol, eugenol, maltol, and benzaldehyde
 
 # Do we agree on what smells pleasant?
 
-visual 1: rank 4-5 familiar odors from most to least pleasant. then reveal actual rating distributions.
+Use the arrows to rank these five odors from most pleasant at the top to least pleasant at the bottom. Each odor includes three common descriptions from study participants (excluding descriptors "pleasant" and "unpleasant", since that'd give too much away). When you’re ready, reveal the ratings to compare your order with the study’s ranking.
 
-e.g. camphor has avg 56.3/100 pleasantness with SD 32.8 across 165 ratings. people disagree a lot. 
+<div class="visualization" data-viz="odor-ranking"></div> 
 
-The average rating doesn't tell the whole story. Camphor, for example, had wildly varying pleasantess ratings among participants.
+Was anything surprising? But the average rating doesn't tell the whole story. Camphor, for example, has an average 56.3/100 pleasantness, but that doesn't necessarily mean it has a neutral pleasantness. In fact, it has a standard deviation of 32.8 across 165 ratings.  
 
-visual 2: select an odor. show histogram of binned pleasantess ratings. How does this distribution vary for different smells? which are more divisive? 
+Choose a chemical to see how participants rated it. Which smells drew the most varied reactions? 
+
+<div class="visualization" data-viz="pleasantness-histograms"></div>
 
 
 transition: people disagree about how pleasant the same chemical smells. but maybe they're also interpreting the smell differently.
