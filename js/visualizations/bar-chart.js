@@ -1,5 +1,5 @@
 export async function renderBarChart(element) {
-  const data = await d3.csv('./data/sample.csv', d3.autoType);
+  const data = await d3.csv('./data/raw/sample.csv', d3.autoType);
   const counts = d3.rollups(data, rows => rows.length, row => row.category)
     .map(([category, count]) => ({ category, count }));
 

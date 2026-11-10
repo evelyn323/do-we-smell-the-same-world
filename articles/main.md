@@ -41,9 +41,13 @@ transition: people disagree about how pleasant the same chemical smells. but may
 
 participants didn't simply rate odors numerically. they also described them in their own words. 
 
-narrative visual: introduce one odor. animate its different descriptions around it. For example: eugenol was called: clove (50), Christmassy (45), spices (23), and cinnamon (14).
+Click chemical or description nodes to select them. Use **OR** to show connections to any selected node on each side. Use **AND** to find descriptions shared by all selected chemicals or chemicals shared by all selected descriptions. When you select nodes on both sides, each connection must pass both sides’ filters. Scroll either column to bring nodes into view, and hover over a line to see how many participants made that connection. By default, the columns list only nodes with matching connections. Turn on **Show all nodes** to browse every node. Drag a node within its column or use **Alt + ↑/↓** to move it. **Reset** restores the original order.
 
-interactive visual: bipartite odor-description network. can click on odors or descriptions to see which nodes have edges connecting to it. can zoom out to whole network. can combine selected nodes to explore overlapping associations (have to be on the same side though. can't pick an odor and a descrption. has to be 1+ odors OR 1+ descriptions). readers select odors and descriptions to investigate their connections. one odor evokes many different descriptions. single description can apply to multiple odors.
+<div class="visualization" data-viz="odor-description-network"></div>
+
+{insert narrative regarding this visual. maybe something about how camphor and eucalyptol have 109 shared descriptors, but only 84 overlap for both (the rest only apply to one)}
+
+TODO: add a minimum respondent percentage threshold? 
 
 transition: some words describe sensory qualities, other refer to familiar objects or experiences. like mint or christmas. these are different ways of making sense of the same sensation.
 

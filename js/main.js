@@ -1,3 +1,4 @@
+import { renderOdorDescriptionNetwork } from './visualizations/odor-description-network.js';
 import { renderScatterplot } from './visualizations/scatterplot.js';
 import { renderBarChart } from './visualizations/bar-chart.js';
 import { renderOdorRanking } from './visualizations/odor-ranking.js';
@@ -7,6 +8,7 @@ const visualizations = {
   scatterplot: renderScatterplot,
   'bar-chart': renderBarChart,
   'odor-ranking': renderOdorRanking,
+  'odor-description-network': renderOdorDescriptionNetwork,
   'pleasantness-histograms': renderPleasantnessHistograms,
 };
 

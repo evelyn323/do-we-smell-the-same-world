@@ -4,7 +4,7 @@ export async function renderScatterplot(element) {
     width: 'container',
     height: 300,
     width: 400,
-    data: { url: './data/sample.csv' },
+    data: { url: './data/raw/sample.csv' },
     mark: { type: 'point', filled: true, size: 90 },
     encoding: {
       x: { field: 'x', type: 'quantitative', title: 'X value' },

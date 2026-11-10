@@ -165,3 +165,151 @@ a { color: #2458a6; }
 .pleasantness-bin:focus-visible .pleasantness-bin-hit {
   fill: #edf2fa;
 }
+
+.odor-network-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.odor-network-controls label {
+  font-size: 0.875rem;
+}
+.odor-network-controls button,
+.odor-network-controls select {
+  border: 1px solid #c4cddb;
+  border-radius: 6px;
+  background: white;
+  color: #2458a6;
+  padding: 0.35rem 0.65rem;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.odor-network-controls button:disabled {
+  color: #6b7280;
+  cursor: default;
+}
+.odor-network p {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+.odor-network-visibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.odor-network-columns {
+  --odor-network-height: min(55vh, 26rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(2.5rem, 1fr) minmax(0, 1fr);
+  align-items: end;
+}
+.odor-network-columns h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+.odor-network-scroll {
+  height: var(--odor-network-height);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  border: 1px solid #e0e4eb;
+  border-radius: 6px;
+}
+.odor-network-scroll ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.odor-network-scroll li {
+  border-bottom: 1px solid #e0e4eb;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.odor-network-columns > svg {
+  display: block;
+  width: 100%;
+  height: var(--odor-network-height);
+}
+.odor-network-edges path {
+  fill: none;
+  stroke: #6a819b;
+  stroke-width: 2px;
+  stroke-opacity: 0.18;
+}
+.odor-network-edges.is-filtered path {
+  stroke-opacity: 0.5;
+}
+.odor-network-edges path:hover {
+  stroke: #243c57;
+  stroke-opacity: 1;
+}
+.odor-network-tooltip {
+  position: fixed;
+  z-index: 1;
+  max-width: min(24rem, calc(100vw - 24px));
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: #202936;
+  color: white;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.odor-network-node {
+  position: relative;
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0.45rem 0.55rem;
+  background: white;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.odor-network-node::after {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateY(-50%);
+  content: '';
+}
+.odor-network-columns section:first-child .odor-network-node {
+  padding-right: 1rem;
+}
+.odor-network-columns section:last-child .odor-network-node {
+  padding-left: 1rem;
+}
+.odor-network-columns section:last-child .odor-network-node::after {
+  right: auto;
+  left: 0.35rem;
+}
+.odor-network-node:hover,
+.odor-network-node[aria-pressed="true"] {
+  background: #edf2fa;
+}
+.odor-network-node[aria-pressed="true"] {
+  color: #2458a6;
+  font-weight: 700;
+}
+.odor-network-node:focus-visible {
+  outline-offset: -2px;
+}
+.odor-network-scroll li[data-drop="before"] > button {
+  box-shadow: inset 0 2px #2458a6;
+}
+.odor-network-scroll li[data-drop="after"] > button {
+  box-shadow: inset 0 -2px #2458a6;
+}
+@media (max-width: 580px) {
+  .odor-network-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(2.5rem, 0.55fr) minmax(0, 1fr);
+  }
+}
