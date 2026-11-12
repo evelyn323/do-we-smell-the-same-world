@@ -75,11 +75,11 @@ transition: if people associate the same odor with different things, does that t
 
 # Does describing a smell similarly mean liking it similarly?
 
-compare pairs of participants who evaluate dhte same odor.
+Choose a chemical and compare pairs of participants who rated and described it. Jaccard similarity is the share of distinct descriptions the pair used in common. Look near the upper right for people who described the odor similarly and gave it very different pleasantness ratings.
 
-EDA suggests that people with more overlapping descriptions also tend to give more similar pleasantness ratings.
+Choose a description type to calculate similarity using only that type. Each participant in a pair needs at least one description of the selected type.
 
-visual: readers select an odor, then explore a scatterplot of participant pairs. x-axis = similarity of descriptions. y-axis = absolute difference in pleasantness ratings. each point: two participants who evaluated the same odor. clicking a point reveals both participants' descriptions and pleasantess ratings. readers can compare different odors and inspect pairs that agree or disagree unexpectedly. 
+<div class="visualization" data-viz="odor-pairs"></div>
 
 investigate whether descriptive similarity is associated with preference agreement. note pairwise observations aren't independent.
 

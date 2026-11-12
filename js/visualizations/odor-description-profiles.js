@@ -2,7 +2,7 @@ import { topOdorDescriptors } from './odor-ranking.js';
 
 // Match the cleaned descriptors as whole terms. In particular, "woody (forest)"
 // is a place association, while "woody" describes a sensory quality.
-const categories = [
+export const descriptionCategories = [
   {
     label: 'Sensory qualities',
     color: '#286f6b',
@@ -61,10 +61,14 @@ const categories = [
   },
 ];
 
-const otherCategory = categories.at(-1);
+const otherCategory = descriptionCategories.at(-1);
 const categoryByTerm = new Map(
-  categories.flatMap(category => category.terms.map(term => [term, category])),
+  descriptionCategories.flatMap(category => category.terms.map(term => [term, category])),
 );
+
+export function descriptionCategory(term) {
+  return categoryByTerm.get(term) ?? otherCategory;
+}
 
 export async function renderOdorDescriptionProfiles(element) {
   const [odors, counts] = await Promise.all([
@@ -76,14 +80,14 @@ export async function renderOdorDescriptionProfiles(element) {
     const rows = countsByOdor.get(odor.odor_id);
     const name = odor.odor_name.trim();
     const total = d3.sum(rows, d => d.respondent_count);
-    const rowsByCategory = d3.group(rows, d => categoryByTerm.get(d.description) ?? otherCategory);
+    const rowsByCategory = d3.group(rows, d => descriptionCategory(d.description));
     return {
       id: odor.odor_id,
       name: name === 'eugenol' || name === 'maltol' ? name[0].toUpperCase() + name.slice(1) : name,
       descriptors: topOdorDescriptors(rows),
       rowsByCategory,
       total,
-      segments: categories.map(category => ({
+      segments: descriptionCategories.map(category => ({
         category,
         share: total ? d3.sum(rowsByCategory.get(category) ?? [], d => d.respondent_count) / total : 0,
       })),
@@ -121,7 +125,7 @@ export async function renderOdorDescriptionProfiles(element) {
 
   const legend = root.append('div').attr('class', 'odor-profile-legend')
     .attr('role', 'group').attr('aria-label', 'Descriptor categories')
-    .selectAll('button').data(categories).join('button')
+    .selectAll('button').data(descriptionCategories).join('button')
     .attr('type', 'button').on('click', (_, category) => selectCategory(category));
   legend.append('span').attr('class', 'odor-profile-swatch')
     .attr('aria-hidden', 'true').style('background-color', d => d.color);

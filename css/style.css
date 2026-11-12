@@ -9,6 +9,136 @@ h2 { margin-top: 3rem; }
 .visualization svg { max-width: 100%; height: auto; }
 a { color: #2458a6; }
 
+.odor-pairs {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.odor-pairs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem 1.25rem;
+}
+.odor-pairs-picker {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+.odor-pairs-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  cursor: pointer;
+}
+.odor-pairs select,
+.odor-pairs input[type="number"],
+.odor-pairs button {
+  max-width: 100%;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #c4cddb;
+  border-radius: 6px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.odor-pairs select {
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+.odor-pairs button:not(:disabled),
+.odor-pairs .is-over-point {
+  cursor: pointer;
+}
+.odor-pairs button:disabled {
+  color: #697482;
+  background: #f3f4f6;
+}
+.odor-pairs svg {
+  display: block;
+  width: 100%;
+}
+.odor-pairs svg text {
+  fill: currentColor;
+  font-family: inherit;
+}
+.odor-pairs svg .tick text {
+  font-size: 11px;
+}
+.odor-pairs svg > text {
+  font-size: 13px;
+  font-weight: 600;
+}
+.odor-pairs-grid .tick line {
+  stroke: #e0e4eb;
+}
+.odor-pairs svg g > circle {
+  fill: #2458a6;
+}
+.odor-pair-box line,
+.odor-pair-box rect {
+  stroke: #2458a6;
+}
+.odor-pair-box rect {
+  fill: #e1ebf9;
+}
+.odor-pair-box.is-selected rect {
+  fill: #a8c3e8;
+}
+.odor-pair-box .odor-pair-median {
+  stroke: #173a70;
+  stroke-width: 2;
+}
+.odor-pairs-highlight {
+  fill: none;
+  stroke: #1a417b;
+  stroke-width: 1.5;
+}
+.odor-pairs-count,
+.odor-pairs-preview {
+  color: #4d596a;
+}
+.odor-pairs-preview {
+  min-height: 1.5em;
+  margin: 0.4rem 0 0;
+}
+.odor-pair-detail {
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #e0e4eb;
+}
+.odor-pair-metrics {
+  margin: 0 0 0.65rem;
+  font-weight: 600;
+}
+.odor-pair-browse:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.odor-pair-browse input {
+  width: 5.2rem;
+}
+.odor-pair-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem 1.25rem;
+}
+.odor-pair-people h3 {
+  margin: 0.8rem 0 0.2rem;
+  font-size: 1rem;
+}
+.odor-pair-people p {
+  margin: 0.2rem 0 0;
+  overflow-wrap: anywhere;
+}
+.odor-pair-rating {
+  font-weight: 600;
+}
+
 .odor-ranking ol {
   margin: 0 0 1rem;
   padding-inline-start: 2rem;
