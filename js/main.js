@@ -3,6 +3,7 @@ import { renderScatterplot } from './visualizations/scatterplot.js';
 import { renderBarChart } from './visualizations/bar-chart.js';
 import { renderOdorRanking } from './visualizations/odor-ranking.js';
 import { renderPleasantnessHistograms } from './visualizations/pleasantness-histograms.js';
+import { renderOdorDescriptionProfiles } from './visualizations/odor-description-profiles.js';
 
 const visualizations = {
   scatterplot: renderScatterplot,
@@ -10,6 +11,7 @@ const visualizations = {
   'odor-ranking': renderOdorRanking,
   'odor-description-network': renderOdorDescriptionNetwork,
   'pleasantness-histograms': renderPleasantnessHistograms,
+  'odor-description-profiles': renderOdorDescriptionProfiles,
 };
 
 async function loadArticle() {

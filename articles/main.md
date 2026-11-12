@@ -54,9 +54,20 @@ transition: some words describe sensory qualities, other refer to familiar objec
 # How do we put smells into words?
 explore the diff ways participants describe smells. readers switch between sensory descriptions (e.g. sweet, spicy), familiar products (e.g. toothpaste), and contextual association (e.g. Christmas, hospital). 
 
+Category	Examples actually in  dataset	What it captures
+1. Sensory qualities	Sweet, sour, fruity, flowery, woody, spicy, musty, bitter, fresh	What the odor smells like
+2. Intensity & physical sensation	Intense, strong, weak, stinging, biting, sharp, mild, pungent	How strong or physically noticeable it is
+3. Food & plant associations	Lemon, vanilla, almond, banana, cinnamon, rose, eucalyptus, clove, mint	Recognizable natural sources and foods
+4. Products & materials	Soap, perfume, toothpaste, disinfectant, cleaning agent, rubber, paint, chewing gum	Familiar manufactured objects and products
+5. Places & experiences	Christmassy, hospital, dentist, woody (forest)	Settings, occasions, or situations associated with the smell
+6. Evaluative judgments	Pleasant, neg-pleasant, disgusting, tasty, stinky, neutral	Whether the participant evaluates the odor positively or negatively
+Other / ambiguous	Chemical, artificial, natural, old, familiar, edible	Terms that don't fit cleanly or have multiple interpretations
+
 visual: sort some descriptors into categories. 
 
-visual: readers compare descriptive profiles of two odors and inspect the specific words behind each category. Odor A: descriptive profile; Odor B: descriptive profile. click on bar to reveal words contributing to it.
+<div class="visualization" data-viz="odor-description-profiles"></div>
+
+People don't always describe odors in the same way. Eugenol frequently brought to mind cloves and Christmas, while maltol was associated with sweetness and cotton candy. Although both evoked familiar foods, their descriptions differed in how often they referred to sensory qualities versus particular experiences.
 
 maybe see if there's a meaningful pattern, like 1. certain odors evoke disproportionately more references to familiar products or experiences or 2. some odors have highly concentrated descriptive profiles. 
 

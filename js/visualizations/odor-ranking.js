@@ -6,23 +6,24 @@ const chemicals = [
   { id: 'Benzal', name: 'Benzaldehyde' },
 ];
 
+export function topOdorDescriptors(descriptions) {
+  return d3.sort(
+    descriptions.filter(d => !/\b(?:pleasant|unpleasant)\b/i.test(d.description)),
+    (a, b) => d3.descending(a.respondent_count, b.respondent_count)
+      || d3.ascending(a.description, b.description),
+  ).slice(0, 3).map(d => d.description === 'menthole' ? 'menthol' : d.description);
+}
+
 export async function renderOdorRanking(element) {
   const [odors, descriptions] = await Promise.all([
     d3.csv('./data/clean/odors.csv', d3.autoType),
     d3.csv('./data/clean/odor_description_counts.csv', d3.autoType),
   ]);
   const odorsById = d3.index(odors, d => d.odor_id);
-  const descriptionsById = d3.group(
-    descriptions.filter(d => !/\b(?:pleasant|unpleasant)\b/i.test(d.description)),
-    d => d.odor_id,
-  );
+  const descriptionsById = d3.group(descriptions, d => d.odor_id);
   const ranking = chemicals.map(chemical => {
     const mean = odorsById.get(chemical.id)?.pleasant_mean;
-    const descriptors = d3.sort(
-      descriptionsById.get(chemical.id) ?? [],
-      (a, b) => d3.descending(a.respondent_count, b.respondent_count)
-        || d3.ascending(a.description, b.description),
-    ).slice(0, 3).map(d => d.description === 'menthole' ? 'menthol' : d.description);
+    const descriptors = topOdorDescriptors(descriptionsById.get(chemical.id) ?? []);
 
     if (!Number.isFinite(mean) || descriptors.length < 3) {
       throw new Error(`Incomplete ranking data for ${chemical.name}`);
