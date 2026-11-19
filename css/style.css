@@ -9,11 +9,35 @@ h2 { margin-top: 3rem; }
 .visualization svg { max-width: 100%; height: auto; }
 a { color: #2458a6; }
 
-.article-navigation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+.article--paginated {
+  max-width: calc(850px + 4rem);
+  padding-inline: 3.5rem;
+}
+.article-page-button {
+  position: fixed;
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #c4cddb;
+  border-radius: 50%;
+  background: white;
+  color: #2458a6;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.article-page-button--previous {
+  left: 0.375rem;
+}
+.article-page-button--next {
+  right: 0.375rem;
+}
+.article-page-button:hover {
+  background: #edf2fa;
 }
 
 .odor-pairs {

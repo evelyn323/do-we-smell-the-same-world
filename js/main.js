@@ -46,7 +46,10 @@ async function loadArticle() {
     const next = node.nodeType === Node.ELEMENT_NODE
       ? (node.matches('[data-article-next]') ? node : node.querySelector('[data-article-next]'))
       : null;
-    if (next) page = null;
+    if (next) {
+      next.remove();
+      page = null;
+    }
   }
 
   const initializedPages = new Set();
@@ -69,39 +72,53 @@ async function loadArticle() {
     }
   }
 
-  function showPage(current, destination) {
-    current.hidden = true;
-    destination.hidden = false;
-    destination.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    renderPage(destination);
-  }
-
-  pages.forEach((page, i) => {
+  if (pages.length > 1) {
+    let currentIndex = 0;
     const navigation = document.createElement('nav');
     navigation.className = 'article-navigation';
     navigation.setAttribute('aria-label', 'Article pages');
-    if (i > 0) {
-      const previous = document.createElement('button');
-      previous.type = 'button';
-      previous.textContent = 'Previous page';
-      previous.addEventListener('click', () => showPage(page, pages[i - 1]));
-      navigation.append(previous);
+    const previous = createPageButton('previous', '←', 'Previous page', 'ArrowLeft', -1);
+    const next = createPageButton('next', '→', 'Next page', 'ArrowRight', 1);
+    previous.hidden = true;
+    navigation.append(previous, next);
+    container.classList.add('article--paginated');
+    container.append(navigation);
+
+    function createPageButton(direction, arrow, label, shortcut, offset) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `article-page-button article-page-button--${direction}`;
+      button.textContent = arrow;
+      button.title = label;
+      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-keyshortcuts', shortcut);
+      button.addEventListener('click', () => changePage(offset));
+      return button;
     }
-    const next = page.querySelector('[data-article-next]');
-    if (next) {
-      next.textContent = 'Next page';
-      next.removeAttribute('aria-controls');
-      next.removeAttribute('aria-expanded');
-      if (pages[i + 1]) {
-        next.addEventListener('click', () => showPage(page, pages[i + 1]));
-        navigation.append(next);
-      } else {
-        next.remove();
-      }
+
+    function changePage(offset) {
+      const destination = pages[currentIndex + offset];
+      if (!destination) return false;
+      pages[currentIndex].hidden = true;
+      currentIndex += offset;
+      destination.hidden = false;
+      previous.hidden = currentIndex === 0;
+      next.hidden = currentIndex === pages.length - 1;
+      destination.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      renderPage(destination);
+      return true;
     }
-    if (navigation.childElementCount) page.append(navigation);
-  });
+
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (event.defaultPrevented || event.repeat || event.isComposing ||
+          event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.target.isContentEditable || event.target.closest?.('input, select, textarea, .visualization')) return;
+
+      if (changePage(event.key === 'ArrowLeft' ? -1 : 1)) event.preventDefault();
+    });
+  }
 
   if (pages.length) await renderPage(pages[0]);
 }
