@@ -5,7 +5,13 @@ export async function renderOdorDescriptionNetwork(element) {
   ]);
 
   const chemicals = d3.sort(odors, d => d.odor_name.toLowerCase())
-    .map(d => ({ id: d.odor_id, label: d.odor_name, type: 'chemical' }));
+    .map(d => ({
+      id: d.odor_id,
+      label: d.odor_name,
+      type: 'chemical',
+      pleasantMean: d.pleasant_mean === '' ? NaN : Number(d.pleasant_mean),
+      pleasantSd: d.pleasant_sd === '' ? NaN : Number(d.pleasant_sd),
+    }));
   const descriptions = d3.sort(new Set(counts.map(d => d.description)))
     .map(label => ({ id: label, label, type: 'description' }));
   const chemicalsById = d3.index(chemicals, d => d.id);
@@ -25,7 +31,7 @@ export async function renderOdorDescriptionNetwork(element) {
   let dragPointer;
   let scrollFrame;
   let dropMarker;
-  const defaultChemicals = ['Rcamph', 'Euca', 'Euge', 'Maltol', 'Benzal']
+  const defaultChemicals = ['Rcamph', 'Euca']
     .map(id => chemicalsById.get(id))
     .filter(Boolean);
 
@@ -172,6 +178,7 @@ export async function renderOdorDescriptionNetwork(element) {
     list.selectAll('li').data(visibleNodes, d => d.id).join(enter => {
       const rows = enter.append('li').attr('draggable', 'true')
         .on('dragstart', (event, node) => {
+          hideTooltip();
           draggedNode = node;
           event.dataTransfer.effectAllowed = 'move';
           event.dataTransfer.setData('text/plain', node.label);
@@ -182,6 +189,13 @@ export async function renderOdorDescriptionNetwork(element) {
         });
       rows.append('button').attr('type', 'button').attr('class', 'odor-network-node')
         .text(d => d.label)
+        .on('pointerenter pointermove', (event, node) => {
+          if (node.type !== 'chemical') return;
+          const mean = Number.isFinite(node.pleasantMean) ? `${node.pleasantMean.toFixed(1)}/100` : 'unavailable';
+          const sd = Number.isFinite(node.pleasantSd) ? node.pleasantSd.toFixed(1) : 'unavailable';
+          showLabelTooltip(event, `${node.label} · Average pleasantness ${mean} · Standard deviation ${sd}`);
+        })
+        .on('pointerleave pointercancel', hideTooltip)
         .on('click', (_, d) => toggle(d))
         .on('keydown', (event, node) => {
           if (!event.altKey || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
@@ -207,6 +221,10 @@ export async function renderOdorDescriptionNetwork(element) {
 
   function showTooltip(event, edge) {
     const label = `${edge.chemical.label} → ${edge.description.label} · ${quantity(edge.respondents, 'respondent')}`;
+    showLabelTooltip(event, label);
+  }
+
+  function showLabelTooltip(event, label) {
     if (tooltip.text() !== label) tooltip.text(label);
     tooltip.property('hidden', false);
 

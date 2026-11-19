@@ -9,6 +9,13 @@ h2 { margin-top: 3rem; }
 .visualization svg { max-width: 100%; height: auto; }
 a { color: #2458a6; }
 
+.article-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
 .odor-pairs {
   font-size: 0.9rem;
   line-height: 1.5;
@@ -155,13 +162,39 @@ a { color: #2458a6; }
 .odor-ranking-details span {
   font-size: 0.9rem;
 }
-.odor-ranking-result {
-  margin-top: 0.3rem;
-  color: #2458a6;
-  font-weight: 600;
+.odor-ranking-panels {
+  display: grid;
 }
-.odor-ranking-result-hidden {
+.odor-ranking-panels > div {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.odor-ranking-panel-hidden {
   visibility: hidden;
+  pointer-events: none;
+}
+.odor-ranking-comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.odor-ranking-comparison caption {
+  text-align: left;
+  margin-bottom: 0.75rem;
+}
+.odor-ranking-comparison th,
+.odor-ranking-comparison td {
+  padding: 0.6rem 0.3rem;
+  border-bottom: 1px solid #e0e4eb;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.odor-ranking-comparison th:nth-child(2),
+.odor-ranking-comparison td:nth-child(2) {
+  width: 28%;
+  text-align: left;
 }
 .odor-ranking-controls {
   position: absolute;
@@ -169,6 +202,11 @@ a { color: #2458a6; }
   inset-inline-end: 0;
   display: flex;
   gap: 0.25rem;
+}
+.odor-ranking-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 .odor-ranking button {
   border: 1px solid #c4cddb;

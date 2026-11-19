@@ -28,20 +28,82 @@ async function loadArticle() {
   // Only use trusted, repository-maintained Markdown: marked does not sanitize HTML.
   container.innerHTML = marked.parse(markdown);
 
-  for (const element of container.querySelectorAll('[data-viz]')) {
-    const name = element.dataset.viz;
-    const render = visualizations[name];
-    if (!render) {
-      element.textContent = `Unknown visualization: ${name}`;
-      continue;
+  const nodes = Array.from(container.childNodes);
+  container.replaceChildren();
+  const pages = [];
+  let page = null;
+  for (const node of nodes) {
+    if (!page) {
+      if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) continue;
+      page = document.createElement('section');
+      page.hidden = pages.length > 0;
+      page.tabIndex = -1;
+      page.setAttribute('aria-label', `Page ${pages.length + 1}`);
+      container.append(page);
+      pages.push(page);
     }
-    try {
-      await render(element);
-    } catch (error) {
-      console.error(`Could not render ${name}`, error);
-      element.textContent = `Could not load visualization: ${name}`;
+    page.append(node);
+    const next = node.nodeType === Node.ELEMENT_NODE
+      ? (node.matches('[data-article-next]') ? node : node.querySelector('[data-article-next]'))
+      : null;
+    if (next) page = null;
+  }
+
+  const initializedPages = new Set();
+  async function renderPage(page) {
+    if (initializedPages.has(page)) return;
+    initializedPages.add(page);
+    for (const element of page.querySelectorAll('[data-viz]')) {
+      const name = element.dataset.viz;
+      const render = visualizations[name];
+      if (!render) {
+        element.textContent = `Unknown visualization: ${name}`;
+        continue;
+      }
+      try {
+        await render(element);
+      } catch (error) {
+        console.error(`Could not render ${name}`, error);
+        element.textContent = `Could not load visualization: ${name}`;
+      }
     }
   }
+
+  function showPage(current, destination) {
+    current.hidden = true;
+    destination.hidden = false;
+    destination.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    renderPage(destination);
+  }
+
+  pages.forEach((page, i) => {
+    const navigation = document.createElement('nav');
+    navigation.className = 'article-navigation';
+    navigation.setAttribute('aria-label', 'Article pages');
+    if (i > 0) {
+      const previous = document.createElement('button');
+      previous.type = 'button';
+      previous.textContent = 'Previous page';
+      previous.addEventListener('click', () => showPage(page, pages[i - 1]));
+      navigation.append(previous);
+    }
+    const next = page.querySelector('[data-article-next]');
+    if (next) {
+      next.textContent = 'Next page';
+      next.removeAttribute('aria-controls');
+      next.removeAttribute('aria-expanded');
+      if (pages[i + 1]) {
+        next.addEventListener('click', () => showPage(page, pages[i + 1]));
+        navigation.append(next);
+      } else {
+        next.remove();
+      }
+    }
+    if (navigation.childElementCount) page.append(navigation);
+  });
+
+  if (pages.length) await renderPage(pages[0]);
 }
 
 loadArticle().catch(error => {

@@ -1,57 +1,55 @@
-# Exploring the Data
+# Do we smell the same world? 
 
-This is a starter article. Replace the text and sample dataset with your own work.
+Have you ever smelled something, and had a viscerally different reaction to that smell than your friends? Have you ever tried to describe what you're smelling, and found yourself using different descriptive words than your friends? 
 
-## A Vega-Lite Scatterplot
+Smell is an interesting sense. We don't seem to have consensus on how to label smells. When you smell mint, do you think about mint? Or do you think about toothpaste? When you smell pumpkin spice, is your first thought about the autumn season? Do you associate a smell with the actual odor chemical itself, with a common product, or even an experience? 
 
-The interactive scatterplot below uses **Vega-Lite**. Select a category in its legend to highlight it.
 
-<div class="visualization" data-viz="scatterplot"></div>
-
-## A D3 Bar Chart
-
-The next chart is rendered with **D3** using the same CSV dataset.
-
-<div class="visualization" data-viz="bar-chart"></div>
-
+<button type="button" data-article-next>Next page</button>
 
 # Do we smell the same world? 
-Two people encounter same odor but describe or evaluate it differently. introduce study and central question.
 
-people smell same thing, but differ in how pleasant then find it and how they describe it.  introduce dataset we are using. 
 
-camphor, eucalyptol, eugenol, maltol, and benzaldehyde
-
-# Do we agree on what smells pleasant?
-
-Use the arrows to rank these five odors from most pleasant at the top to least pleasant at the bottom. Each odor includes three common descriptions from study participants (excluding descriptors "pleasant" and "unpleasant", since that'd give too much away). When you’re ready, reveal the ratings to compare your order with the study’s ranking.
+Try ranking some smells according to their descriptors. 
 
 <div class="visualization" data-viz="odor-ranking"></div> 
 
-Was anything surprising? But the average rating doesn't tell the whole story. Camphor, for example, has an average 56.3/100 pleasantness, but that doesn't necessarily mean it has a neutral pleasantness. In fact, it has a standard deviation of 32.8 across 165 ratings.  
 
-Choose a chemical to see how participants rated it. Which smells drew the most varied reactions? 
+<button type="button" data-article-next>Next page</button>
+
+# Do we smell the same world? 
+
+Did your rankings for each odor change when we gave different descriptors? Did your rankings agree with the average ratings? Perhaps unsurprisingly, people used a variety of descriptors for each odor, and disagreed on odor pleasantness. 
+
+Here, let's take a look at Camphor. The average pleasantness of 56.3/100 really doesn't tell the whole story. In fact, participant ratings of Camphor pleasantness varied wildly. 
+
+Try comparing the descriptors people used to describe Camphor and other odors across the different ratings. 
 
 <div class="visualization" data-viz="pleasantness-histograms"></div>
 
-
-transition: people disagree about how pleasant the same chemical smells. but maybe they're also interpreting the smell differently.
+<button type="button" data-article-next>Next page</button>
 
 # What does the same odor smell like to different people?
 
-participants didn't simply rate odors numerically. they also described them in their own words. 
+Some smells are quite controversial in terms of pleasantness, aren't they? But are people actually smelling the same thing? 
+
+Let's take a closer look at the descriptions used to describe different odors. 
+
+Did you notice something interesting? Some words described sensory qualities, while others refered to familiar objects or experiences. These are all different ways of making sense of the same sensation.
 
 Click chemical or description nodes to select them. Use **OR** to show connections to any selected node on each side. Use **AND** to find descriptions shared by all selected chemicals or chemicals shared by all selected descriptions. When you select nodes on both sides, each connection must pass both sides’ filters. Scroll either column to bring nodes into view, and hover over a line to see how many participants made that connection. By default, the columns list only nodes with matching connections. Turn on **Show all nodes** to browse every node. Drag a node within its column or use **Alt + ↑/↓** to move it. **Reset** restores the original order.
 
 <div class="visualization" data-viz="odor-description-network"></div>
 
-{insert narrative regarding this visual. maybe something about how camphor and eucalyptol have 109 shared descriptors, but only 84 overlap for both (the rest only apply to one)}
 
-TODO: add a minimum respondent percentage threshold? 
+<button type="button" data-article-next>Next page</button>
 
-transition: some words describe sensory qualities, other refer to familiar objects or experiences. like mint or christmas. these are different ways of making sense of the same sensation.
 
 # How do we put smells into words?
+
+Let's explore these different ways that people describe smells. 
+
+
 explore the diff ways participants describe smells. readers switch between sensory descriptions (e.g. sweet, spicy), familiar products (e.g. toothpaste), and contextual association (e.g. Christmas, hospital). 
 
 Category	Examples actually in  dataset	What it captures
@@ -63,7 +61,9 @@ Category	Examples actually in  dataset	What it captures
 6. Evaluative judgments	Pleasant, neg-pleasant, disgusting, tasty, stinky, neutral	Whether the participant evaluates the odor positively or negatively
 Other / ambiguous	Chemical, artificial, natural, old, familiar, edible	Terms that don't fit cleanly or have multiple interpretations
 
-visual: sort some descriptors into categories. 
+
+<button type="button" data-article-next>Next page</button>
+
 
 <div class="visualization" data-viz="odor-description-profiles"></div>
 
@@ -71,7 +71,10 @@ People don't always describe odors in the same way. Eugenol frequently brought t
 
 maybe see if there's a meaningful pattern, like 1. certain odors evoke disproportionately more references to familiar products or experiences or 2. some odors have highly concentrated descriptive profiles. 
 
-transition: if people associate the same odor with different things, does that tell us anything about whether they enjoy it?
+
+Now, does how someone describe an odor tell us anything about whether they enjoy it? For example, if someone describes an odor as "christmas", what would you expect them to rate the pleasantness as? 
+
+<button type="button" data-article-next>Next page</button>
 
 # Does describing a smell similarly mean liking it similarly?
 
@@ -86,6 +89,8 @@ investigate whether descriptive similarity is associated with preference agreeme
 reveal a relationship (or lack of relationship) between descriptive and evaluative agreement. examine exceptions.
 
 transition: return to opening question and explain what the results suggest and what they can't establish.
+
+<button type="button" data-article-next>Next page</button>
 
 # Conclusion
 
