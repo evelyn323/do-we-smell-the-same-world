@@ -64,7 +64,7 @@ export async function renderOdorPairs(element) {
     return [{ odor: row.odor_id, id: row.participant_id, rating, terms }];
   }), d => d.odor);
   const chemicals = d3.sort(odors, d => d.odor_name.trim().toLowerCase());
-  const defaultOdor = chemicals.find(d => d.odor_id === 'Rcamph') ?? chemicals[0];
+  const defaultOdor = chemicals.find(d => d.odor_id === 'Euge') ?? chemicals[0];
   if (!defaultOdor) throw new Error('No chemicals available');
 
   const root = d3.select(element).classed('odor-pairs', true);
@@ -96,7 +96,11 @@ export async function renderOdorPairs(element) {
   const yLabel = chart.append('text').attr('text-anchor', 'middle').text('Absolute pleasantness difference');
   const marks = chart.append('g');
   const boxes = chart.append('g').attr('class', 'odor-pair-boxes');
-  const highlight = chart.append('circle').attr('r', 6).attr('class', 'odor-pairs-highlight')
+  const highlightRing = chart.append('circle').attr('r', 8.5).attr('class', 'odor-pairs-highlight-ring')
+    .attr('visibility', 'hidden');
+  const highlight = chart.append('circle').attr('r', 5).attr('class', 'odor-pairs-highlight')
+    .attr('visibility', 'hidden');
+  const hoverMark = chart.append('circle').attr('r', 5.5).attr('class', 'odor-pairs-hover')
     .attr('visibility', 'hidden');
   const hitArea = chart.append('rect').attr('fill', 'transparent');
   const preview = root.append('p').attr('class', 'odor-pairs-preview');
@@ -161,9 +165,15 @@ export async function renderOdorPairs(element) {
     });
   }
 
-  function showHighlight(d) {
-    highlight.attr('visibility', d ? 'visible' : 'hidden');
-    if (d) highlight.attr('cx', x(d.similarity)).attr('cy', y(d.difference));
+  function positionMark(mark, point) {
+    mark.attr('visibility', point ? 'visible' : 'hidden');
+    if (point) mark.attr('cx', x(point.similarity)).attr('cy', y(point.difference));
+  }
+
+  function showHighlight(point) {
+    positionMark(highlightRing, point);
+    positionMark(highlight, point);
+    positionMark(hoverMark, undefined);
   }
 
   function boxLabel(d) {
@@ -217,10 +227,11 @@ export async function renderOdorPairs(element) {
     preview.text(point
       ? `${locationLabel(point)} · ${formatCount(point.pairs.length)} ${point.pairs.length === 1 ? 'pair' : 'pairs'}`
       : instruction);
-    showHighlight(point ?? selected);
+    positionMark(hoverMark, point === selected ? undefined : point);
   }).on('pointerleave', () => {
     preview.text(viewInstruction());
-    if (!boxMode) showHighlight(selected);
+    hitArea.classed('is-over-point', false);
+    positionMark(hoverMark, undefined);
   }).on('click', event => {
     if (boxMode) {
       const box = boxAt(event);
@@ -349,5 +360,13 @@ export async function renderOdorPairs(element) {
   }
 
   updatePairs();
+  const clovePoint = locations.find(d => d.similarity === 1 && d.difference === 99);
+  const clovePairIndex = clovePoint?.pairs.findIndex(pair => pair.every(
+    participant => participant.terms.size === 1 && participant.terms.has('clove'),
+  ));
+  if (picker.property('value') === 'Euge' && clovePairIndex >= 0) {
+    selectLocation(clovePoint);
+    showPair(clovePairIndex);
+  }
   new ResizeObserver(layout).observe(element);
 }

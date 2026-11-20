@@ -77,20 +77,20 @@ async function loadArticle() {
     const navigation = document.createElement('nav');
     navigation.className = 'article-navigation';
     navigation.setAttribute('aria-label', 'Article pages');
-    const previous = createPageButton('previous', '←', 'Previous page', 'ArrowLeft', -1);
-    const next = createPageButton('next', '→', 'Next page', 'ArrowRight', 1);
+    const previous = createPageButton('previous', 'Previous page', 'ArrowLeft', -1);
+    const next = createPageButton('next', 'Next page', 'ArrowRight', 1);
+    const position = document.createElement('span');
+    position.className = 'article-page-position';
+    position.textContent = `Page 1 of ${pages.length}`;
     previous.hidden = true;
-    navigation.append(previous, next);
-    container.classList.add('article--paginated');
+    navigation.append(previous, position, next);
     container.append(navigation);
 
-    function createPageButton(direction, arrow, label, shortcut, offset) {
+    function createPageButton(direction, label, shortcut, offset) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = `article-page-button article-page-button--${direction}`;
-      button.textContent = arrow;
-      button.title = label;
-      button.setAttribute('aria-label', label);
+      button.textContent = label;
       button.setAttribute('aria-keyshortcuts', shortcut);
       button.addEventListener('click', () => changePage(offset));
       return button;
@@ -102,6 +102,7 @@ async function loadArticle() {
       pages[currentIndex].hidden = true;
       currentIndex += offset;
       destination.hidden = false;
+      position.textContent = `Page ${currentIndex + 1} of ${pages.length}`;
       previous.hidden = currentIndex === 0;
       next.hidden = currentIndex === pages.length - 1;
       destination.focus({ preventScroll: true });
@@ -114,7 +115,7 @@ async function loadArticle() {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       if (event.defaultPrevented || event.repeat || event.isComposing ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.target.isContentEditable || event.target.closest?.('input, select, textarea, .visualization')) return;
+      if (event.target.isContentEditable || event.target.closest?.('input, select, textarea, .visualization, dialog')) return;
 
       if (changePage(event.key === 'ArrowLeft' ? -1 : 1)) event.preventDefault();
     });

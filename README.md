@@ -29,6 +29,8 @@ To add a visualization:
 
 You can create `articles/second.md` and open `?article=second` to display it.
 
+Edit `articles/methods-data.md` to update the read-only Methods & Data panel shown across the site.
+
 **Security:** Markdown is assumed to be authored by trusted repository contributors. `marked` allows raw HTML and does not sanitize it. If you later accept untrusted Markdown, sanitize rendered HTML before inserting it into the page.
 
 ## Publish to GitHub Pages

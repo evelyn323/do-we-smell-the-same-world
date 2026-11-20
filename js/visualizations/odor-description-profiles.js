@@ -5,7 +5,7 @@ import { topOdorDescriptors } from './odor-ranking.js';
 export const descriptionCategories = [
   {
     label: 'Sensory qualities',
-    color: '#286f6b',
+    color: 'var(--teal)',
     terms: [
       'sweet', 'sour', 'fruity', 'flowery', 'woody', 'spicy', 'musty', 'bitter',
       'fresh', 'tart', 'alcoholic', 'earthy', 'mouldy', 'green', 'refreshing',
@@ -14,7 +14,7 @@ export const descriptionCategories = [
   },
   {
     label: 'Intensity & physical sensation',
-    color: '#39588d',
+    color: '#516881',
     terms: [
       'intense', 'strong', 'weak', 'stinging', 'biting', 'sharp', 'mild', 'pungent',
       'odorless', 'light', 'subtle', 'neg-intense', 'heavy', 'strong (negative)',
@@ -24,7 +24,7 @@ export const descriptionCategories = [
   },
   {
     label: 'Food & plant associations',
-    color: '#a44c24',
+    color: 'var(--rust)',
     terms: [
       'lemon', 'vanilla', 'almond', 'banana', 'cinnamon', 'rose', 'eucalyptus',
       'clove', 'mint', 'marzipan', 'citrus', 'herbs', 'menthole', 'menthol',
@@ -35,7 +35,7 @@ export const descriptionCategories = [
   },
   {
     label: 'Products & materials',
-    color: '#715184',
+    color: '#7b6d84',
     terms: [
       'soap', 'perfume', 'toothpaste', 'disinfectant', 'cleaning agent', 'rubber',
       'paint', 'chewing gum', 'nail varnish remover', 'cream (cosmetics)',
@@ -46,17 +46,17 @@ export const descriptionCategories = [
   },
   {
     label: 'Places & experiences',
-    color: '#87465a',
+    color: 'var(--ink)',
     terms: ['christmassy', 'hospital', 'dentist', 'woody (forest)'],
   },
   {
     label: 'Evaluative judgments',
-    color: '#816419',
+    color: '#8c712f',
     terms: ['pleasant', 'neg-pleasant', 'unpleasant', 'neg-unpleasant', 'disgusting', 'tasty', 'stinky', 'neutral'],
   },
   {
     label: 'Other / ambiguous',
-    color: '#59616d',
+    color: '#777c75',
     terms: ['chemical', 'artificial', 'natural', 'neg-natural', 'old', 'familiar', 'edible', 'medicinal', 'clean', 'sterile', 'sweat'],
   },
 ];
@@ -101,7 +101,7 @@ export async function renderOdorDescriptionProfiles(element) {
 
   const formatShare = d3.format('.1%');
   const formatCount = d3.format(',d');
-  let activeCategory;
+  let activeCategory = descriptionCategories.find(category => category.label === 'Places & experiences');
   const root = d3.select(element).classed('odor-profiles', true);
   root.append('p').text('Each bar shows the share of descriptor uses in each category. Totals sum respondent counts across descriptors. Select a segment or a category below to compare the descriptors.');
 

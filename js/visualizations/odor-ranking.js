@@ -37,7 +37,6 @@ export async function renderOdorRanking(element) {
     };
   });
   const rankings = [smells.slice(), smells.slice()];
-  const studyOrder = d3.sort(smells, d => -d.mean);
   const formatMean = d3.format('.1f');
   let part = 0;
 
@@ -50,9 +49,9 @@ export async function renderOdorRanking(element) {
   const list = rankingPanel.append('ol');
   const resultsPanel = panels.append('div');
   const table = resultsPanel.append('table').attr('class', 'odor-ranking-comparison');
-  table.append('caption').text('Ordered from highest to lowest mean pleasantness among these five odors. Rank 1 is most pleasant.');
+  table.append('caption').text('Highlighted rows show smells you ranked differently across the two descriptor sets. Rank 1 is most pleasant. Rows are ordered by study mean pleasantness.');
   table.append('thead').append('tr').selectAll('th')
-    .data(['Study rank', 'Chemical', 'Your set 1 rank', 'Your set 2 rank', 'Mean pleasantness / 100'])
+    .data(['Chemical', 'Your set 1 rank', 'Your set 2 rank', 'Your change', 'Study mean / 100'])
     .join('th').attr('scope', 'col').text(d => d);
   const body = table.append('tbody');
   const navigation = container.append('div').attr('class', 'odor-ranking-navigation');
@@ -84,11 +83,18 @@ export async function renderOdorRanking(element) {
 
   function update() {
     const comparing = part === 2;
+    const changes = smells.map(smell => ({
+      ...smell,
+      firstRank: rankings[0].indexOf(smell) + 1,
+      secondRank: rankings[1].indexOf(smell) + 1,
+      change: rankings[0].indexOf(smell) - rankings[1].indexOf(smell),
+    }));
+    const changedCount = changes.filter(d => d.change !== 0).length;
     heading.text(comparing ? 'Part 3 of 3 · The reveal' : `Part ${part + 1} of 3 · Rank the odors`);
     instructions.text([
       'Imagine each odor using its descriptions. Use the up and down arrows to rank the odors from most pleasant at the top to least pleasant at the bottom. Select Next when you’re ready.',
-      'Now try a new set of odors. Use their descriptions and the up and down arrows to rank them from most pleasant at the top to least pleasant at the bottom. Select Next when you’re ready to see the results.',
-      'You just ranked the same set of five odors twice! Did your rankings change? How do they align with the rankings from the dataset? Compare your two rankings below with the study averages.',
+      'Now try another set of descriptions. Rank these smells from most pleasant to least pleasant, just as before. Select Next when you\'re ready to see the results.',
+      `You just ranked the same set of five odors twice! You changed the rank of ${changedCount} out of 5 smells. How did the different descriptions affect your choices? Compare your two rankings below. Highlighted rows show where your ranking changed.`,
     ][part]);
     rankingPanel.classed('odor-ranking-panel-hidden', comparing)
       .attr('inert', comparing ? '' : null);
@@ -98,12 +104,13 @@ export async function renderOdorRanking(element) {
       .attr('inert', comparing ? '' : null)
       .text(part === 0 ? 'Next' : 'Next · Compare rankings');
 
-    body.selectAll('tr').data(studyOrder, d => d.id).join('tr')
-      .selectAll('td').data((d, i) => [
-        i + 1,
+    body.selectAll('tr').data(d3.sort(changes, d => -d.mean), d => d.id).join('tr')
+      .classed('odor-ranking-changed', d => d.change !== 0)
+      .selectAll('td').data(d => [
         `${d.name} (${d.label})`,
-        rankings[0].indexOf(d) + 1,
-        rankings[1].indexOf(d) + 1,
+        d.firstRank,
+        d.secondRank,
+        d.change === 0 ? 'Same' : `${d.change > 0 ? 'Up' : 'Down'} ${Math.abs(d.change)}`,
         formatMean(d.mean),
       ]).join('td').text(d => d);
     if (comparing) return;

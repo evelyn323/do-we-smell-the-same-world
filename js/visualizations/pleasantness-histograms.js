@@ -62,11 +62,14 @@ export async function renderPleasantnessHistograms(element) {
     .attr('role', 'radiogroup').attr('aria-label', 'Choose a chemical');
   const charts = root.append('div');
   const format = d3.format('.1f');
-  const groups = ['A', 'B'].map(name => ({ name, bins: new Set() }));
+  const groups = [
+    { name: 'A', bins: new Set(d3.range(0, 30, 5)) },
+    { name: 'B', bins: new Set(d3.range(70, 100, 5)) },
+  ];
   let activeGroup = groups[0];
   const comparison = root.append('table').attr('class', 'pleasantness-comparison');
   comparison.append('caption').text(
-    'Choose Group A or B, then select histogram bins to add or remove them. Descriptor counts show how many participants used each term.',
+    'Select Group A or B, then click histogram bins to change the rating ranges. Each description shows the number and percentage of participants in that range who used it.',
   );
   const groupButtons = comparison.append('thead').append('tr').selectAll('th')
     .data(groups).join('th').attr('scope', 'col')
@@ -115,7 +118,11 @@ export async function renderPleasantnessHistograms(element) {
       .attr('tabindex', ranked.length ? 0 : null)
       .attr('aria-label', `Group ${group.name} descriptors`)
       .selectAll('li').data(ranked, d => d[0]).join('li')
-      .text(([term, count]) => `${term} · ${count}`);
+      .text(([term, count]) =>
+        `${term} · ${count} (${d3.format('.0%')(
+          count / ratings.length
+        )})`
+);
   }
 
   function toggleBin(bin) {
@@ -134,7 +141,8 @@ export async function renderPleasantnessHistograms(element) {
         label.append('input').attr('type', 'radio').attr('name', pickerName)
           .on('change', (_, chemical) => {
             selected = chemical;
-            groups.forEach(group => group.bins.clear());
+            groups[0].bins = new Set(d3.range(0, 30, 5));
+            groups[1].bins = new Set(d3.range(70, 100, 5));
             activeGroup = groups[0];
             updateOptions();
             updateCharts();
@@ -193,10 +201,15 @@ function drawHistogram(svg, bins, width, yMax, toggleBin) {
 
   svg.attr('viewBox', `0 0 ${width} ${height}`);
   svg.selectAll('*').remove();
+  const countTicks = y.ticks(4).filter(Number.isInteger);
+  svg.append('g').attr('class', 'pleasantness-grid')
+    .attr('transform', `translate(${margin.left},0)`)
+    .call(d3.axisLeft(y).tickValues(countTicks).tickSize(margin.left + margin.right - width).tickFormat(() => ''))
+    .call(g => g.select('.domain').remove());
   svg.append('g').attr('transform', `translate(0,${bottom})`)
     .call(d3.axisBottom(x).ticks(width < 400 ? 5 : 10));
   svg.append('g').attr('transform', `translate(${margin.left},0)`)
-    .call(d3.axisLeft(y).tickValues(y.ticks(4).filter(Number.isInteger)));
+    .call(d3.axisLeft(y).tickValues(countTicks));
   svg.append('text').attr('x', margin.left).attr('y', 12).text('Rating count');
   svg.append('text').attr('x', x(50)).attr('y', height - 5)
     .attr('text-anchor', 'middle').text('Pleasantness rating (0–100)');
@@ -212,11 +225,10 @@ function drawHistogram(svg, bins, width, yMax, toggleBin) {
   marks.append('rect').attr('class', 'pleasantness-bin-hit')
     .attr('x', d => x(d.x0)).attr('y', margin.top - 8)
     .attr('width', binWidth).attr('height', bottom - margin.top + 8);
-  marks.append('rect')
+  marks.append('rect').attr('class', 'pleasantness-bin-bar')
     .attr('x', d => x(d.x0)).attr('y', d => y(d.length))
     .attr('width', binWidth)
-    .attr('height', d => bottom - y(d.length))
-    .attr('fill', '#4263b3');
+    .attr('height', d => bottom - y(d.length));
   marks.append('rect').attr('class', 'pleasantness-bin-a')
     .attr('x', d => x(d.x0)).attr('y', margin.top - 8).attr('width', binWidth).attr('height', 3);
   marks.append('rect').attr('class', 'pleasantness-bin-b')
