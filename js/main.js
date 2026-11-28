@@ -1,14 +1,10 @@
 import { renderOdorDescriptionNetwork } from './visualizations/odor-description-network.js';
-import { renderScatterplot } from './visualizations/scatterplot.js';
-import { renderBarChart } from './visualizations/bar-chart.js';
 import { renderOdorRanking } from './visualizations/odor-ranking.js';
 import { renderPleasantnessHistograms } from './visualizations/pleasantness-histograms.js';
 import { renderOdorDescriptionProfiles } from './visualizations/odor-description-profiles.js';
 import { renderOdorPairs } from './visualizations/odor-pairs.js';
 
 const visualizations = {
-  scatterplot: renderScatterplot,
-  'bar-chart': renderBarChart,
   'odor-ranking': renderOdorRanking,
   'odor-description-network': renderOdorDescriptionNetwork,
   'pleasantness-histograms': renderPleasantnessHistograms,

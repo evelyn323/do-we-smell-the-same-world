@@ -12,7 +12,7 @@ So how much of our experience of smell do we actually share?
 
 <button type="button" data-article-next>Next page</button>
 
-# Do we smell the same world?
+# Which odors would you enjoy?
 
 Let's start with a little experiment.
 
@@ -60,7 +60,7 @@ Try changing the highlighted groups. Does the contrast still hold when you compa
 
 <button type="button" data-article-next>Next page</button>
 
-# What does the same odor smell like to different people?
+# Do we describe smells the same way?
 
 Okay, so people disagree about whether odors are pleasant. Perhaps not the most surprising thing.
 
@@ -102,6 +102,8 @@ Try exploring the other categories, or choose two different odors to compare.
 
 <button type="button" data-article-next>Next page</button>
 
+# More than just a smell
+
 For eugenol, one word stood out: *christmassy*.
 
 45 people used it to describe eugenol, compared with just 4 for maltol.
@@ -114,7 +116,7 @@ But here's another question: **if two people describe a smell in the same way, d
 
 <button type="button" data-article-next>Next page</button>
 
-# Does describing a smell similarly mean liking it similarly?
+# Does shared vocabulary mean shared preferences?
 
 We've seen how differently people can describe the same smell.
 
@@ -128,7 +130,7 @@ Let's look at what happens when we compare people directly.
 
 <button type="button" data-article-next>Next page</button>
 
-What happens when we compare people directly?
+# Same words, different opinions
 
 For each odor, we paired up participants and looked at two things: how similar were the words they used, and how far apart were their pleasantness ratings?
 
@@ -151,6 +153,8 @@ Now switch to camphor. Does the pattern look the same?
 <div class="visualization" data-viz="odor-pairs"></div>
 
 <button type="button" data-article-next>Next page</button>
+
+# It depends on the odor
 
 Here's where things get interesting.
 

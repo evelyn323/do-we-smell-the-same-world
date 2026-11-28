@@ -86,7 +86,7 @@ export async function renderOdorRanking(element) {
 
   function update() {
     const comparing = part === 2;
-    const changes = smells.map(smell => ({
+    const changes = rankings[0].map(smell => ({
       ...smell,
       firstRank: rankings[0].indexOf(smell) + 1,
       secondRank: rankings[1].indexOf(smell) + 1,
@@ -107,7 +107,7 @@ export async function renderOdorRanking(element) {
       .attr('inert', comparing ? '' : null)
       .text(part === 0 ? 'Next' : 'Next · Compare rankings');
 
-    body.selectAll('tr').data(d3.sort(changes, d => d.firstRank), d => d.id).join('tr')
+    body.selectAll('tr').data(changes, d => d.id).join('tr').order()
       .classed('odor-ranking-changed', d => d.change !== 0)
       .selectAll('td').data(d => [
         `${d.name} (${d.label})`,
