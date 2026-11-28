@@ -92,8 +92,13 @@ export async function renderOdorPairs(element) {
   const grid = chart.append('g').attr('class', 'odor-pairs-grid');
   const xAxis = chart.append('g');
   const yAxis = chart.append('g');
-  const xLabel = chart.append('text').attr('text-anchor', 'middle').text('Jaccard similarity');
-  const yLabel = chart.append('text').attr('text-anchor', 'middle').text('Absolute pleasantness difference');
+  const xLabel = chart.append('text')
+    .attr('text-anchor', 'middle')
+    .text('Description similarity');
+
+  const yLabel = chart.append('text')
+    .attr('text-anchor', 'middle')
+    .text('Difference in pleasantness ratings');
   const marks = chart.append('g');
   const boxes = chart.append('g').attr('class', 'odor-pair-boxes');
   const highlightRing = chart.append('circle').attr('r', 8.5).attr('class', 'odor-pairs-highlight-ring')
@@ -105,7 +110,9 @@ export async function renderOdorPairs(element) {
   const hitArea = chart.append('rect').attr('fill', 'transparent');
   const preview = root.append('p').attr('class', 'odor-pairs-preview');
   const instruction = 'Select a point to inspect the pair. Darker points contain more pairs.';
-  const boxInstruction = 'Select a box for its summary. Whiskers extend to the last values within 1.5 times the interquartile range. Dots show outliers.';
+  const boxInstruction = 'Click a box to explore its distribution. The line marks the median, ' +
+  'the box shows the middle 50%, and the whiskers show the typical range. ' +
+  'Dots mark outlying values.'
   const boxDetail = root.append('p').attr('class', 'odor-pair-metrics')
     .attr('aria-live', 'polite').property('hidden', true);
   const detail = root.append('section').attr('class', 'odor-pair-detail').property('hidden', true);
@@ -283,7 +290,11 @@ export async function renderOdorPairs(element) {
     groups.select('.odor-pair-median').attr('x1', -boxWidth / 2).attr('x2', boxWidth / 2)
       .attr('y1', d => y(d.median)).attr('y2', d => y(d.median));
     groups.selectAll('circle').data(d => d.outliers).join('circle')
-      .attr('r', Math.min(2, boxWidth / 2)).attr('cy', d => y(d.difference));
+      .attr('r', d => Math.min(
+        boxWidth / 2,
+        1.5 + Math.log2(d.pairs.length + 1) * 0.6
+      ))
+      .attr('cy', d => y(d.difference));``
   }
 
   function layout() {

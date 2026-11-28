@@ -266,6 +266,10 @@ a {
   gap: 0.25rem;
 }
 .odor-ranking-controls button { width: 2.5rem; padding: 0.25rem; font-size: 1.15rem; }
+.odor-ranking-controls button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
 .odor-ranking-navigation { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .odor-ranking-navigation .odor-ranking-panel-hidden { display: none; }
 

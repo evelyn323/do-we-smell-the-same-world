@@ -43,6 +43,9 @@ export async function renderOdorDescriptionNetwork(element) {
   const visibilityLabel = controls.append('label').attr('class', 'odor-network-visibility');
   const showAllNodes = visibilityLabel.append('input').attr('type', 'checkbox').on('change', update);
   visibilityLabel.append('span').text('Show all nodes');
+  controls.append('p')
+    .attr('class', 'odor-network-help')
+    .text('Selected nodes stay visible, even when they have no matching connections.');
   const status = container.append('p').attr('role', 'status');
   const tooltip = container.append('div')
     .attr('class', 'odor-network-tooltip')
@@ -174,7 +177,11 @@ export async function renderOdorDescriptionNetwork(element) {
   }
 
   function renderNodes(list, nodes, connected) {
-    const visibleNodes = showAllNodes.property('checked') ? nodes : nodes.filter(node => connected.has(node));
+    const visibleNodes = showAllNodes.property('checked')
+      ? nodes
+      : nodes.filter(node =>
+          connected.has(node) || selected[node.type].has(node)
+        );
     list.selectAll('li').data(visibleNodes, d => d.id).join(enter => {
       const rows = enter.append('li').attr('draggable', 'true')
         .on('dragstart', (event, node) => {

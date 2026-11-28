@@ -50,7 +50,7 @@ export async function renderPleasantnessHistograms(element) {
   const dropdown = root.append('details');
   const summary = dropdown.append('summary');
   dropdown.append('p').attr('class', 'pleasantness-picker-help')
-    .text('Filtering the list keeps your current selection.');
+    .text('Your current chemical stays in the list, even if it doesn’t match the filter.');
   const filter = dropdown.append('label').text('Filter by any of the top three descriptors ')
     .append('select').on('change', updateOptions);
   filter.append('option').attr('value', '').text('All descriptors');
@@ -69,7 +69,7 @@ export async function renderPleasantnessHistograms(element) {
   let activeGroup = groups[0];
   const comparison = root.append('table').attr('class', 'pleasantness-comparison');
   comparison.append('caption').text(
-    'Select Group A or B, then click histogram bins to change the rating ranges. Each description shows the number and percentage of participants in that range who used it.',
+    'Choose Group A or B, then click the bars to decide which ratings belong in each group. You can select any combination of bars (even the same bars for both groups). \n Compare the descriptions below. Which words show up more often in one group than the other?',
   );
   const groupButtons = comparison.append('thead').append('tr').selectAll('th')
     .data(groups).join('th').attr('scope', 'col')
@@ -135,7 +135,14 @@ export async function renderPleasantnessHistograms(element) {
   function updateOptions() {
     const descriptor = filter.property('value');
     const rows = options.selectAll('label')
-      .data(chemicals.filter(d => !descriptor || d.descriptors.includes(descriptor)), d => d.id)
+      .data(
+        chemicals.filter(d =>
+          d === selected ||
+          !descriptor ||
+          d.descriptors.includes(descriptor)
+        ),
+        d => d.id
+        )
       .join(enter => {
         const label = enter.append('label');
         label.append('input').attr('type', 'radio').attr('name', pickerName)

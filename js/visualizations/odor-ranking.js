@@ -49,7 +49,10 @@ export async function renderOdorRanking(element) {
   const list = rankingPanel.append('ol');
   const resultsPanel = panels.append('div');
   const table = resultsPanel.append('table').attr('class', 'odor-ranking-comparison');
-  table.append('caption').text('Highlighted rows show smells you ranked differently across the two descriptor sets. Rank 1 is most pleasant. Rows are ordered by study mean pleasantness.');
+  table.append('caption').text(
+  'Smells are ordered by your first ranking. Highlighted rows ' +
+  'show where you changed your mind. Rank 1 is most pleasant.'
+);
   table.append('thead').append('tr').selectAll('th')
     .data(['Chemical', 'Your set 1 rank', 'Your set 2 rank', 'Your change', 'Study mean / 100'])
     .join('th').attr('scope', 'col').text(d => d);
@@ -104,7 +107,7 @@ export async function renderOdorRanking(element) {
       .attr('inert', comparing ? '' : null)
       .text(part === 0 ? 'Next' : 'Next · Compare rankings');
 
-    body.selectAll('tr').data(d3.sort(changes, d => -d.mean), d => d.id).join('tr')
+    body.selectAll('tr').data(d3.sort(changes, d => d.firstRank), d => d.id).join('tr')
       .classed('odor-ranking-changed', d => d.change !== 0)
       .selectAll('td').data(d => [
         `${d.name} (${d.label})`,
@@ -133,8 +136,11 @@ export async function renderOdorRanking(element) {
     });
     rows.select('.odor-ranking-descriptors')
       .text(d => (part === 0 ? d.descriptors : d.secondDescriptors).join(', '));
-    rows.select('.odor-ranking-up').attr('aria-disabled', (_, i) => i === 0);
-    rows.select('.odor-ranking-down').attr('aria-disabled', (_, i) => i === smells.length - 1);
+    rows.select('.odor-ranking-up')
+      .property('disabled', (_, i) => i === 0);
+
+    rows.select('.odor-ranking-down')
+      .property('disabled', (_, i) => i === smells.length - 1);
   }
 
   update();
