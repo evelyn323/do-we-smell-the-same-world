@@ -60,21 +60,17 @@ Try changing the highlighted groups. Does the contrast still hold when you compa
 
 <button type="button" data-article-next>Next page</button>
 
-# Do we describe smells the same way?
+# Do different odors share the same descriptions?
 
-Okay, so people disagree about whether odors are pleasant. Perhaps not the most surprising thing.
+We've seen how differently people can describe the same odor. 
 
-But do they also disagree about what an odor smells like?
-
-Let's look at the words participants used.
+But do different odors get described using the same words? 
 
 We've started with camphor and eucalyptol. Both have been described as *eucalyptus*, *mint*, and *medicinal*.
 
-Switch from **OR** to **AND**. See how the network shrinks? Now you're looking at descriptions shared by both odors.
+Switch from **OR** to **AND** to see which descriptions they share.
 
-But not every odor has so much in common with another.
-
-Try selecting a different pair of odors. How much of their vocabulary overlaps? Are some descriptions used for almost everything, while others seem to belong to just a handful of odors?
+Then try exploring other odors. Are some words used to describe almost everything, while others are much more distinctive?
 
 <div class="visualization" data-viz="odor-description-network"></div>
 
@@ -82,9 +78,9 @@ Try selecting a different pair of odors. How much of their vocabulary overlaps? 
 
 # How do we put smells into words?
 
-A smell can be *sweet*. Or it can smell like *cotton candy*.
+Some descriptions appear across many different odors. But not all descriptions tell us the same kind of thing.
 
-Or it might remind you of *Christmas*.
+A smell can be *sweet*. Or it can smell like *cotton candy*. Or it might remind someone of *Christmas*.
 
 One describes a sensation. Another names something familiar. The third evokes an occasion, perhaps even a memory.
 
@@ -110,29 +106,27 @@ For eugenol, one word stood out: *christmassy*.
 
 Meanwhile, maltol brought to mind sweetness and cotton candy.
 
-A smell can evoke more than a sensation. It can bring to mind a food, an occasion, or an entire experience.
-
-But here's another question: **if two people describe a smell in the same way, does that mean they'll enjoy it equally?**
+A smell can evoke more than a sensation. It can bring to mind a food, an occasion, or an entire experience. And those associations might shape how we feel about it.
 
 <button type="button" data-article-next>Next page</button>
 
 # Does shared vocabulary mean shared preferences?
 
-We've seen how differently people can describe the same smell.
+We've seen that the same odor can inspire different descriptions, and that different odors can share surprisingly similar vocabulary.
 
-But what if two people use exactly the same words?
+But how much do those words actually tell us about what someone likes?
 
-Surely they'd have similar opinions about whether it smells good?
+If two people describe the same odor using exactly the same words, would they agree on how pleasant it smells?
 
-**Not necessarily.**
-
-Let's look at what happens when we compare people directly.
+Let's find out.
 
 <button type="button" data-article-next>Next page</button>
 
 # Same words, different opinions
 
-For each odor, we paired up participants and looked at two things: how similar were the words they used, and how far apart were their pleasantness ratings?
+To find out, let's compare people who smelled the same odor.
+
+How much did their descriptions overlap? And how much did they disagree about its pleasantness?
 
 The chart measures description overlap using **Jaccard similarity**. A score of 0 means no words in common; a score of 1 means exactly the same set of words.
 
@@ -178,6 +172,8 @@ The same chemical could evoke different descriptions. The same descriptions coul
 
 Does that mean we experience smells differently? We can't know for sure from descriptions and ratings alone.
 
-But perhaps that's what makes smell so interesting. A single odor can remind one person of Christmas, another of something entirely different—and leave them with opposite feelings about it.
+Does that mean we experience smells differently? We can't know for sure from descriptions and ratings alone.
+
+But even when we're smelling the same thing, we bring our own associations, memories, and preferences to the experience.
 
 **We may smell the same world. But we don't necessarily live in the same world of smells.**
