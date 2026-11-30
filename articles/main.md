@@ -60,25 +60,11 @@ Try changing the highlighted groups. Does the contrast still hold when you compa
 
 <button type="button" data-article-next>Next page</button>
 
-# Do different odors share the same descriptions?
-
-We've seen how differently people can describe the same odor. 
-
-But do different odors get described using the same words? 
-
-We've started with camphor and eucalyptol. Both have been described as *eucalyptus*, *mint*, and *medicinal*.
-
-Switch from **OR** to **AND** to see which descriptions they share.
-
-Then try exploring other odors. Are some words used to describe almost everything, while others are much more distinctive?
-
-<div class="visualization" data-viz="odor-description-network"></div>
-
-<button type="button" data-article-next>Next page</button>
-
 # How do we put smells into words?
 
-Some descriptions appear across many different odors. But not all descriptions tell us the same kind of thing.
+We've seen that people can describe the same odor in very different ways.
+
+But there's something else interesting about those descriptions. Not all words tell us the same kind of thing.
 
 A smell can be *sweet*. Or it can smell like *cotton candy*. Or it might remind someone of *Christmas*.
 
@@ -112,7 +98,7 @@ A smell can evoke more than a sensation. It can bring to mind a food, an occasio
 
 # Does shared vocabulary mean shared preferences?
 
-We've seen that the same odor can inspire different descriptions, and that different odors can share surprisingly similar vocabulary.
+We've seen that people can use very different words to describe smells, from sensory qualities to familiar objects and personal associations.
 
 But how much do those words actually tell us about what someone likes?
 
