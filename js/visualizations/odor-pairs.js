@@ -1,4 +1,5 @@
 import { descriptionCategories, descriptionCategory } from './odor-description-profiles.js';
+import { odorLabel } from './odor-label.js';
 
 function pairLocations(participants) {
   const locations = new Map();
@@ -72,7 +73,7 @@ export async function renderOdorPairs(element) {
   const picker = controls.append('label').attr('class', 'odor-pairs-picker').text('Chemical')
     .append('select').on('change', updatePairs);
   picker.selectAll('option').data(chemicals).join('option')
-    .attr('value', d => d.odor_id).text(d => d.odor_name.trim());
+    .attr('value', d => d.odor_id).text(d => odorLabel(d.odor_name));
   picker.property('value', defaultOdor.odor_id);
   const typePicker = controls.append('label').attr('class', 'odor-pairs-picker').text('Description type')
     .append('select').on('change', updatePairs);

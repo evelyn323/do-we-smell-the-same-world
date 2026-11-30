@@ -1,3 +1,5 @@
+import { odorLabel } from './odor-label.js';
+
 export async function renderOdorDescriptionNetwork(element) {
   const [odors, counts] = await Promise.all([
     d3.csv('./data/clean/odors.csv'),
@@ -7,7 +9,7 @@ export async function renderOdorDescriptionNetwork(element) {
   const chemicals = d3.sort(odors, d => d.odor_name.toLowerCase())
     .map(d => ({
       id: d.odor_id,
-      label: d.odor_name,
+      label: odorLabel(d.odor_name),
       type: 'chemical',
       pleasantMean: d.pleasant_mean === '' ? NaN : Number(d.pleasant_mean),
       pleasantSd: d.pleasant_sd === '' ? NaN : Number(d.pleasant_sd),

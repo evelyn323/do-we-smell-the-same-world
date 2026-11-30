@@ -1,4 +1,5 @@
 import { topOdorDescriptors } from './odor-ranking.js';
+import { odorLabel } from './odor-label.js';
 
 // Match the cleaned descriptors as whole terms. In particular, "woody (forest)"
 // is a place association, while "woody" describes a sensory quality.
@@ -78,12 +79,11 @@ export async function renderOdorDescriptionProfiles(element) {
   const countsByOdor = d3.group(counts, d => d.odor_id);
   const profiles = odors.filter(d => countsByOdor.has(d.odor_id)).map(odor => {
     const rows = countsByOdor.get(odor.odor_id);
-    const name = odor.odor_name.trim();
     const total = d3.sum(rows, d => d.respondent_count);
     const rowsByCategory = d3.group(rows, d => descriptionCategory(d.description));
     return {
       id: odor.odor_id,
-      name: name === 'eugenol' || name === 'maltol' ? name[0].toUpperCase() + name.slice(1) : name,
+      name: odorLabel(odor.odor_name),
       descriptors: topOdorDescriptors(rows),
       rowsByCategory,
       total,
@@ -96,7 +96,7 @@ export async function renderOdorDescriptionProfiles(element) {
   const profilesById = d3.index(profiles, d => d.id);
   const selected = ['Euge', 'Maltol'].map(id => profilesById.get(id));
   if (selected.some(profile => !profile?.total)) {
-    throw new Error('Missing descriptor counts for Eugenol or Maltol');
+    throw new Error('Missing descriptor counts for eugenol or maltol');
   }
 
   const formatShare = d3.format('.1%');

@@ -1,3 +1,5 @@
+import { odorLabel } from './odor-label.js';
+
 let nextPickerId = 0;
 
 export async function renderPleasantnessHistograms(element) {
@@ -34,7 +36,7 @@ export async function renderPleasantnessHistograms(element) {
     ).slice(0, 3).map(d => d.description);
     return {
       id: odor.odor_id,
-      name: odor.odor_id === 'Rcamph' ? 'Camphor' : odor.odor_name,
+      name: odor.odor_id === 'Rcamph' ? 'camphor' : odorLabel(odor.odor_name),
       descriptors,
       bins: binRatings(ratings),
       count: ratings.length,

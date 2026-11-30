@@ -1,9 +1,9 @@
 const chemicals = [
-  { id: 'Rcamph', name: 'Camphor', secondDescriptors: ['Stinging', 'Biting', 'Sharp'] },
-  { id: 'Euca', name: 'Eucalyptol', secondDescriptors: ['Ointment', 'Medicinal', 'Sharp'] },
-  { id: 'Euge', name: 'Eugenol', secondDescriptors: ['Stinging', 'Tart', 'Medicinal'] },
-  { id: 'Maltol', name: 'Maltol', secondDescriptors: ['Artificial', 'Chemical', 'Sour'], swapDescriptors: true },
-  { id: 'Benzal', name: 'Benzaldehyde', secondDescriptors: ['Bitter', 'Alcoholic', 'Chemical'], swapDescriptors: true },
+  { id: 'Rcamph', name: 'camphor', secondDescriptors: ['stinging', 'biting', 'sharp'] },
+  { id: 'Euca', name: 'eucalyptol', secondDescriptors: ['ointment', 'medicinal', 'sharp'] },
+  { id: 'Euge', name: 'eugenol', secondDescriptors: ['stinging', 'tart', 'medicinal'] },
+  { id: 'Maltol', name: 'maltol', secondDescriptors: ['artificial', 'chemical', 'sour'], swapDescriptors: true },
+  { id: 'Benzal', name: 'benzaldehyde', secondDescriptors: ['bitter', 'alcoholic', 'chemical'], swapDescriptors: true },
 ];
 
 export function topOdorDescriptors(descriptions) {
