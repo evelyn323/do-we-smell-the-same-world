@@ -64,7 +64,7 @@ Try changing the highlighted groups. Does the contrast still hold when you compa
 
 We've seen that people can describe the same odor in very different ways.
 
-But there's something else interesting about those descriptions. Not all words tell us the same kind of thing.
+But those differences aren't just about which words people choose. They're also about what kinds of things those words refer to.
 
 A smell can be *sweet*. Or it can smell like *cotton candy*. Or it might remind someone of *Christmas*.
 
