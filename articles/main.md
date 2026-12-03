@@ -1,14 +1,14 @@
 # Do we smell the same world?
 
-Have you ever smelled something that you love, only to discover that your friend can't stand it? Or tried to describe a smell, only to find that someone else would use completely different words?
+Have you ever loved a smell that someone else couldn't stand? Or struggled to describe an odor, only to find that someone else would use completely different words?
 
-Smell is an interesting sense. We often recognize odors immediately, but struggle to put them into words.
+Smell is a strange sense. We can recognize an odor instantly, yet struggle to put it into words.
 
-Think about mint. Does it smell fresh? Like toothpaste? Does it remind you of a specific memory?
+Think about mint. Does it smell *fresh*? Like *toothpaste*? Does it bring back a particular memory?
 
-Some descriptions capture the sensation itself. Others refer to familiar objects, places, or memories. And even when we agree on what something smells like, we might disagree on whether it smells good.
+The words we choose can describe a sensation, something familiar, or a personal association. But do those words tell us anything about how other people experience the same smell?
 
-So how much of our experience of smell do we actually share?
+**When we smell the same thing, how much of that experience do we actually share?**
 
 <button type="button" data-article-next>Next page</button>
 
@@ -16,11 +16,11 @@ So how much of our experience of smell do we actually share?
 
 Let's start with a little experiment.
 
-Imagine you're presented with a collection of unfamiliar odors. You can't smell them yourself, but you have a few words that other people used to describe them.
+Imagine five unfamiliar odors. You can't smell them yourself, but you have three words that other people used to describe each one.
 
-Based on those descriptions, which odors do you think you'd enjoy the most?
+**Which do you think you'd enjoy the most?**
 
-Try it out!
+Rank them from most to least appealing. 
 
 <div class="visualization" data-viz="odor-ranking"></div>
 
@@ -28,33 +28,39 @@ Try it out!
 
 # Do the words change your expectations?
 
-Surprise! You just ranked the same five odors twice.
+Surprise! **You just ranked the same five odors twice.**
 
-The only thing that changed was how they were described.
+The chemicals were identical. Only the words describing them changed.
 
-Did any of your favorites suddenly become less appealing? Or did an odor you initially avoided move up your list?
+Did your rankings stay the same? Or did something that sounded appealing the first time suddenly seem less pleasant?
 
-A few words can paint very different pictures of the same smell. But what happens when people actually smell it?
+Sometimes, a few different words are enough to change the picture we form of a smell.
 
-Do they agree on what's pleasant?
+But so far, you've only imagined these odors.
+
+**What happens when people actually smell them?**
 
 <button type="button" data-article-next>Next page</button>
 
-# How pleasant is this odor?
+# The same odor, different impressions
 
-Let's take a look at camphor.
+Take camphor.
 
-Its average pleasantness rating was 56.3 out of 100. But that number doesn't tell the whole story. Some participants found camphor extremely unpleasant, while others really enjoyed it.
+Across participants, its average pleasantness rating was **56.3 out of 100**. That sounds fairly ordinary, until you look at the individual ratings.
+
+Some people couldn't stand it. Others found it quite pleasant.
 
 We've highlighted two groups: people who rated camphor below 30, and those who rated it at least 70.
 
-Now look at the words each group used.
+Their descriptions tell different stories.
 
-Among people who disliked camphor, stinging was a more common description. But among those who enjoyed it, eucalyptus and fresh appeared much more often.
+*Stinging* was more common among people who disliked camphor, while *eucalyptus* and *fresh* appeared much more often among those who enjoyed it.
 
-Same odor, very different impressions.
+But what about everyone in between?
 
-Try changing the highlighted groups. Does the contrast still hold when you compare different ratings?
+**Try moving Group A to the middle of the histogram.** Do people with more moderate ratings use descriptions closer to those of the people who disliked camphor, or those who enjoyed it?
+
+Then try another odor. Does the same pattern appear?
 
 <div class="visualization" data-viz="pleasantness-histograms"></div>
 
@@ -62,23 +68,25 @@ Try changing the highlighted groups. Does the contrast still hold when you compa
 
 # How do we put smells into words?
 
-We've seen that people can describe the same odor in very different ways.
+So people can have very different impressions of the same smell.
 
-But those differences aren't just about which words people choose. They're also about what kinds of things those words refer to.
+But look a little closer at the words they're using.
 
-A smell can be *sweet*. Or it can smell like *cotton candy*. Or it might remind someone of *Christmas*.
+Some describe sensations, like *sweet*. Others describe familiar things, like *cotton candy*. And some bring to mind an occasion, like *Christmas*.
 
-One describes a sensation. Another names something familiar. The third evokes an occasion, perhaps even a memory.
+Those aren't quite the same kinds of descriptions.
 
-We grouped these different ways of describing smells into categories. Do some odors inspire certain kinds of descriptions more than others?
+We grouped the words into categories to see what kinds of associations different odors evoke.
 
-Take eugenol and maltol. Both have plenty of food and plant associations—about a third of their descriptions.
+Take **eugenol** and **maltol**. About a third of the descriptions for each involve foods or plants.
 
-But look at **Places & experiences**. There's a much bigger difference.
+But look at **Places & experiences**. Eugenol has far more.
 
-The descriptions below show what's behind it. What stands out?
+**What's behind that difference?**
 
-Try exploring the other categories, or choose two different odors to compare.
+The descriptions below reveal one particularly striking word. Can you spot it?
+
+Then select **Food & plant associations**. Are eugenol and maltol as similar in the words people use as they are in the overall proportions?
 
 <div class="visualization" data-viz="odor-description-profiles"></div>
 
@@ -88,47 +96,59 @@ Try exploring the other categories, or choose two different odors to compare.
 
 For eugenol, one word stood out: *christmassy*.
 
-45 people used it to describe eugenol, compared with just 4 for maltol.
+**45 people** used it to describe eugenol, compared with just **4** for maltol.
 
 Meanwhile, maltol brought to mind sweetness and cotton candy.
 
-A smell can evoke more than a sensation. It can bring to mind a food, an occasion, or an entire experience. And those associations might shape how we feel about it.
+Both chemicals inspired food-related descriptions, but the associations weren't necessarily the same.
+
+A smell can be more than a sensation. It can bring to mind an object, an occasion, or an entire experience.
+
+But this raises another question.
+
+**If two people describe the same odor in the same way, does that mean they feel the same way about it?**
 
 <button type="button" data-article-next>Next page</button>
 
-# Does shared vocabulary mean shared preferences?
+# Can words predict what we like?
 
-We've seen that people can use very different words to describe smells, from sensory qualities to familiar objects and personal associations.
+Imagine two people who both describe an odor as *sweet*.
 
-But how much do those words actually tell us about what someone likes?
+Would you expect them to agree about how pleasant it is?
 
-If two people describe the same odor using exactly the same words, would they agree on how pleasant it smells?
+It sounds reasonable. After all, they're using the same word to describe what they smelled.
 
-Let's find out.
+But sharing a description isn't necessarily the same as sharing an opinion.
+
+Let's compare what people said with how they actually rated the odors.
 
 <button type="button" data-article-next>Next page</button>
 
 # Same words, different opinions
 
-To find out, let's compare people who smelled the same odor.
+For each odor, we compared pairs of participants.
 
-How much did their descriptions overlap? And how much did they disagree about its pleasantness?
+How much did their descriptions overlap? And how far apart were their pleasantness ratings?
 
-The chart measures description overlap using **Jaccard similarity**. A score of 0 means no words in common; a score of 1 means exactly the same set of words.
+Moving **right** on the chart means their descriptions were more similar. Moving **up** means they disagreed more about pleasantness.
 
-Each dot shows where one or more pairs landed. Darker dots contain more pairs.
+We measure description overlap using **Jaccard similarity**, where 0 means no shared words and 1 means identical sets of words. Darker dots represent more participant pairs.
 
-Now look at the highlighted pair.
+Now look at the highlighted pair for eugenol.
 
-Both people described eugenol with just one word: *clove*.
+Both participants described it with exactly one word: *clove*.
 
 One rated it **100 out of 100**. The other gave it **1**.
 
-Same description. Almost opposite opinions.
+Same word. Almost opposite opinions.
 
-Can you find other pairs who used similar words but disagreed about pleasantness?
+But is this just an unusual exception?
 
-Now switch to camphor. Does the pattern look the same?
+**Switch from eugenol to camphor.** Look at the points on the right side of the chart, where people used very similar descriptions.
+
+Do their pleasantness ratings tend to be closer together?
+
+Now switch back to eugenol. Is the pattern as clear?
 
 <div class="visualization" data-viz="odor-pairs"></div>
 
@@ -136,29 +156,31 @@ Now switch to camphor. Does the pattern look the same?
 
 # It depends on the odor
 
-Here's where things get interesting.
+Did you notice the difference?
 
-For **camphor**, people who described the smell similarly tended to agree more about how pleasant it was.
+For **camphor**, people who described the smell more similarly tended to have smaller differences in their pleasantness ratings.
 
-But for **eugenol**? That relationship almost disappears.
+But for **eugenol**, that relationship almost disappears.
 
-People could use nearly identical words and still have wildly different opinions about whether they liked the smell.
+People could use nearly identical descriptions and still disagree dramatically about whether they enjoyed the smell.
 
-**The same words don't always mean the same preferences.** And for some odors, they tell us surprisingly little.
+**The same words don't always mean the same preferences.**
+
+And how much those words tell us seems to depend on the odor.
 
 <button type="button" data-article-next>Next page</button>
 
 # Do we smell the same world?
 
-We started with five mystery odors. A few words were enough to make them sound appealing—or unpleasant—even though the chemicals themselves never changed.
+We started with five mystery odors, where changing a few words could change which ones sounded appealing.
 
-And when people actually smelled them, they didn't always agree either.
+Then we looked at what happened when people actually smelled them.
 
-The same chemical could evoke different descriptions. The same descriptions could accompany wildly different opinions.
+The same odor could inspire very different descriptions and pleasantness ratings. And even when people used the same words, they didn't necessarily agree about whether they liked it.
 
-Does that mean we experience smells differently? We can't know for sure from descriptions and ratings alone.
+Does that mean we experience smells differently?
 
-Does that mean we experience smells differently? We can't know for sure from descriptions and ratings alone.
+We can't know for sure from descriptions and ratings alone.
 
 But even when we're smelling the same thing, we bring our own associations, memories, and preferences to the experience.
 
