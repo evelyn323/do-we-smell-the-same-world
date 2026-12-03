@@ -11,3 +11,7 @@ python3 -m http.server 8000
 ```
 
 Open http://localhost:8000/ . Do not open `index.html` using `file://`, because browser fetch requests may fail.
+
+
+## AI Disclosure: 
+AI (Codex) was used to generate the code for the interactive visualizations. 
